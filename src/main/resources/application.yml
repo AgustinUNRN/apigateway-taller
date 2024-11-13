@@ -23,14 +23,19 @@ spring:
             - Path=/query-movies/**, /command-movies/**
           filters:
             - SetRequestHeader=Host, localhost:9500 # Cambia esto al host de tu API Gateway
-
             # - StripPrefix=1
-        - id: resources-service-route-notificaciones
+        - id: resources-service-route-genres
           uri: http://localhost:8081
           predicates:
-            - Path=/notificaciones/**
+            - Path=/query-genres/**, /command-genres/**
           filters:
-            - StripPrefix=1
+            - SetRequestHeader=Host, localhost:9500
+        - id: resources-service-route-sales
+          uri: http://localhost:8082
+          predicates:
+            - Path=/query-shopping-carts/**, /command-shopping-carts/**, /query-sales/**, /command-sales/**
+          filters:
+            - SetRequestHeader=Host, localhost:8082
 
 management:
   endpoints:
